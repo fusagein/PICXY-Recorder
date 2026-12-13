@@ -31,7 +31,7 @@ ICONS = [
     "check",
     "info-circle",
     "wave-sine",
-    "sliders",
+    "adjustments-horizontal",
     "adjustments",
     "shield-check",
     "bell",

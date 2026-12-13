@@ -101,7 +101,7 @@ fun RecorderSettingsScreen(
                         LineDiv()
                         val bitrates = listOf(128, 192, 320)
                         ChipsRow(
-                            iconRes = R.drawable.ic_tabler_sliders,
+                            iconRes = R.drawable.ic_tabler_adjustments_horizontal,
                             title = "AAC Bitrate",
                             options = listOf("128k", "192k", "320k"),
                             selectedIndex = bitrates.indexOf(settings.bitrateKbps).coerceAtLeast(1),

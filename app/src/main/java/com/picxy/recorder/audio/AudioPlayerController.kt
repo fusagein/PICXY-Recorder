@@ -32,8 +32,8 @@ class AudioPlayerController(defaultSpeed: Float = 1.0f) {
                 prepare()
                 playbackParams = PlaybackParams().setSpeed(speed)
                 setOnCompletionListener {
-                    isPlaying = false
-                    positionMs = durationMs
+                    this@AudioPlayerController.isPlaying = false
+                    this@AudioPlayerController.positionMs = this@AudioPlayerController.durationMs
                 }
                 start()
             }

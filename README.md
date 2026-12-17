@@ -23,3 +23,19 @@ Part of the **PICXY Suite** (`Media`) — a 100% native minimalist Android voice
 | Primary White | `#F4F4F0` |
 | Secondary White | `#EDEDE8` |
 | Soft White | `#E3E3DC` |
+
+## 🏗 Architecture
+Compose recorder over MediaRecorder; pure level/format helpers in `RecorderLogic` (unit-tested).
+
+## 🔐 Permissions
+- `android.permission.RECORD_AUDIO`
+- `android.permission.POST_NOTIFICATIONS`
+- `android.permission.FOREGROUND_SERVICE`
+- `android.permission.FOREGROUND_SERVICE_MICROPHONE`
+- `android.permission.WAKE_LOCK`
+
+All permissions are requested at runtime with an explanation; nothing is uploaded — every operation is local to the device.
+
+## ✅ Testing
+- `./gradlew testDebugUnitTest` — level/format helpers — pure JVM, no device needed.
+- CI on every push: debug + release assemble, `bundleRelease`, non-blocking osv-scanner dependency report, and SHA-256 checksums published with the GitHub release.

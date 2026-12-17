@@ -60,6 +60,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kyant.backdrop.backdrops.layerBackdrop
+import com.kyant.backdrop.backdrops.rememberLayerBackdrop
+import com.kyant.backdrop.drawBackdrop
+import com.kyant.backdrop.effects.blur
+import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.vibrancy
 import com.picxy.recorder.R
 import com.picxy.recorder.audio.AudioPlayerController
 import com.picxy.recorder.audio.LiveRecordingUiState
@@ -227,9 +233,15 @@ private fun RecordStudioContent(
         "WAV 16-bit · ${settings.sampleRate / 1000.0} kHz · Lossless"
     }
 
+    Box {
+        val glassBackdrop = rememberLayerBackdrop {
+            drawRect(PicxyColors.PureBlack)
+            drawContent()
+        }
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .layerBackdrop(glassBackdrop)
             .padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
@@ -342,10 +354,25 @@ private fun RecordStudioContent(
             }
         }
 
+        // Bottom Studio Transport Controls (rendered as Liquid Glass overlay below)
+        Spacer(modifier = Modifier.fillMaxWidth().height(98.dp))
+    }
         // Bottom Studio Transport Controls
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .padding(start = 24.dp, end = 24.dp, bottom = 16.dp)
+                .drawBackdrop(
+                    backdrop = glassBackdrop,
+                    shape = { RoundedCornerShape(28.dp) },
+                    effects = {
+                        vibrancy()
+                        blur(6f.dp.toPx())
+                        lens(14f.dp.toPx(), 28f.dp.toPx())
+                    },
+                    onDrawSurface = { drawRect(PicxyColors.SurfaceDark.copy(alpha = 0.6f)) }
+                )
                 .padding(bottom = 18.dp),
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically

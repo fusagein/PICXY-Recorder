@@ -102,9 +102,9 @@ jobs:
       - name: Prepare Release Artifacts
         run: |
           mkdir -p release-apks
-          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Recorder-v1.1.0-release.apk
-          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Recorder-v1.1.0-debug.apk
-          cp app/build/outputs/bundle/release/app-release.aab release-apks/PICXY-Recorder-v1.1.0.aab
+          cp app/build/outputs/apk/release/app-release.apk release-apks/PICXY-Recorder-v1.2.0-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk release-apks/PICXY-Recorder-v1.2.0-debug.apk
+          cp app/build/outputs/bundle/release/app-release.aab release-apks/PICXY-Recorder-v1.2.0.aab
 
       - name: Checksums (SHA-256)
         run: |
@@ -115,16 +115,16 @@ jobs:
       - name: Upload APK Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: PICXY-Recorder-v1.1.0-APKs
+          name: PICXY-Recorder-v1.2.0-APKs
           path: release-apks/
 
-      - name: Publish GitHub Release v1.1.0
+      - name: Publish GitHub Release v1.2.0
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.0
-          name: "PICXY Recorder v1.1.0 — Minimalist Studio Voice Recorder (PICXY Suite)"
+          tag_name: v1.2.0
+          name: "PICXY Recorder v1.2.0 — Minimalist Studio Voice Recorder (PICXY Suite)"
           body: |
-            ## PICXY Recorder v1.1.0 (PICXY Suite · Media)
+            ## PICXY Recorder v1.2.0 (PICXY Suite · Media)
             - **Liquid Glass Retheme (PICXY Suite)**: New Liquid Glass design language ([Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass)) + new PICXY color palette (`#080808` → `#F4F4F0`).
             - 100% Native Android (Kotlin + Jetpack Compose)
             - Pure OLED Black & White Minimalist UI + Bundled Inter Typography + 100% Tabler Icons
@@ -133,11 +133,11 @@ jobs:
             - Live 60fps Microphone Waveform, Pause/Resume & Live Timestamp Bookmarks
             - Touch-to-Scrub Playback Waveform, Variable Speed (`0.5x–2.0x`), `±10s` Skip, Rename, Share (`FileProvider`) & SAF Export
 
-            **Install:** Download `PICXY-Recorder-v1.1.0-release.apk` (signed & R8 minified).
+            **Install:** Download `PICXY-Recorder-v1.2.0-release.apk` (signed & R8 minified).
           files: |
-            release-apks/PICXY-Recorder-v1.1.0-release.apk
-            release-apks/PICXY-Recorder-v1.1.0-debug.apk
-            release-apks/PICXY-Recorder-v1.1.0.aab
+            release-apks/PICXY-Recorder-v1.2.0-release.apk
+            release-apks/PICXY-Recorder-v1.2.0-debug.apk
+            release-apks/PICXY-Recorder-v1.2.0.aab
             release-apks/SHA256SUMS.txt
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
